@@ -29,6 +29,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
                 <li><Link className={col} href={href(locale, "/shop")}>{t.nav.shop}</Link></li>
                 <li><Link className={col} href={href(locale, "/courses")}>{t.nav.courses}</Link></li>
                 <li><Link className={col} href={href(locale, "/brands/nexuscreator-ai")}>{t.nav.ai}</Link></li>
+                <li><Link className={col} href={href(locale, "/about")}>{t.nav.about}</Link></li>
                 <li><Link className={col} href={href(locale, "/faq")}>{t.nav.faq}</Link></li>
                 <li><Link className={col} href={href(locale, "/contact")}>{t.nav.contact}</Link></li>
                 <li><Link className={col} href={href(locale, "/account")}>{t.nav.account}</Link></li>

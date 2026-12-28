@@ -14,6 +14,10 @@ export interface Brand {
   features: L10n<string[]>;
   /** Optionale Hinweise, die prominent auf der Markenseite stehen (z. B. kein Heilversprechen). */
   disclaimer?: L10n;
+  /** Kennzahlen, die wirklich stimmen (z. B. Content-Mix). Keine erfundenen Zahlen. */
+  stats?: { value: string; label: L10n }[];
+  /** Bereiche „Was dich erwartet“ */
+  highlights?: L10n<{ title: string; text: string }[]>;
   /** Links zu bestehenden Angeboten (z. B. Social Media, bestehender Shop). Bitte ergänzen. */
   externalLinks?: { label: L10n; url: string }[];
 }
@@ -70,6 +74,26 @@ export const brands: Brand[] = [
       es: ["Gráficos SVG", "Gráficos PNG", "Ilustraciones digitales", "Plantillas de diseño", "Packs creativos", "Fondos", "Recursos digitales"],
       en: ["SVG graphics", "PNG graphics", "Digital illustrations", "Design templates", "Creative bundles", "Backgrounds", "Digital resources"],
     },
+    highlights: {
+      de: [
+        { title: "Einzelkauf", text: "Genau die Datei kaufen, die du brauchst." },
+        { title: "Bundles", text: "Passende Ressourcen im Paket zum besseren Preis." },
+        { title: "Abo (geplant)", text: "Später: regelmäßig neue Assets im Abo." },
+        { title: "Klare Lizenzen", text: "Bei jedem Produkt steht, wofür du es nutzen darfst." },
+      ],
+      es: [
+        { title: "Compra individual", text: "Compra exactamente el archivo que necesitas." },
+        { title: "Packs", text: "Recursos a juego en un pack a mejor precio." },
+        { title: "Suscripción (prevista)", text: "Más adelante: nuevos recursos con regularidad." },
+        { title: "Licencias claras", text: "Cada producto indica para qué puedes usarlo." },
+      ],
+      en: [
+        { title: "Single purchase", text: "Buy exactly the file you need." },
+        { title: "Bundles", text: "Matching resources in one pack at a better price." },
+        { title: "Subscription (planned)", text: "Later: fresh assets on a regular basis." },
+        { title: "Clear licences", text: "Every product states what you may use it for." },
+      ],
+    },
   },
   {
     slug: "neuesichmittani",
@@ -101,6 +125,30 @@ export const brands: Brand[] = [
       es: "Los contenidos sirven de inspiración y no sustituyen el asesoramiento médico ni nutricional. Los resultados varían según cada persona.",
       en: "The content is meant as inspiration and does not replace medical or professional nutritional advice. Results vary from person to person.",
     },
+    stats: [
+      { value: "70 %", label: { de: "gesunde Rezepte", es: "recetas saludables", en: "healthy recipes" } },
+      { value: "30 %", label: { de: "Motivation & Veränderung", es: "motivación y cambio", en: "motivation & change" } },
+    ],
+    highlights: {
+      de: [
+        { title: "High-Protein", text: "Eiweißreiche Gerichte, die satt machen und schmecken." },
+        { title: "Leichte Küche", text: "Kalorienbewusst kochen, ohne auf Genuss zu verzichten." },
+        { title: "Alltagstauglich", text: "Einfache Zutaten, klare Schritte, wenig Aufwand." },
+        { title: "Motivation", text: "Ehrliche Einblicke in die eigene Veränderung – ohne Druck." },
+      ],
+      es: [
+        { title: "Alto en proteína", text: "Platos ricos en proteína que sacian y saben bien." },
+        { title: "Cocina ligera", text: "Cocinar con pocas calorías sin renunciar al placer." },
+        { title: "Para el día a día", text: "Ingredientes sencillos, pasos claros, poco esfuerzo." },
+        { title: "Motivación", text: "Una mirada honesta al propio cambio, sin presión." },
+      ],
+      en: [
+        { title: "High protein", text: "Protein-rich dishes that fill you up and taste great." },
+        { title: "Light cooking", text: "Calorie-conscious cooking without giving up on flavour." },
+        { title: "Everyday-friendly", text: "Simple ingredients, clear steps, little effort." },
+        { title: "Motivation", text: "Honest insights into a personal transformation – no pressure." },
+      ],
+    },
     externalLinks: [
       // Beispiel – bitte durch echte Links ersetzen:
       // { label: { de: "Instagram", es: "Instagram", en: "Instagram" }, url: "https://instagram.com/…" },
@@ -130,6 +178,26 @@ export const brands: Brand[] = [
       de: ["Epoxidharz-Kunst", "Kreative Tutorials", "Digitale Kurse", "DIY-Projekte", "Künstlerische Techniken", "Kreative Lernressourcen"],
       es: ["Arte en resina epoxi", "Tutoriales creativos", "Cursos digitales", "Proyectos DIY", "Técnicas artísticas", "Recursos de aprendizaje creativo"],
       en: ["Epoxy resin art", "Creative tutorials", "Digital courses", "DIY projects", "Artistic techniques", "Creative learning resources"],
+    },
+    highlights: {
+      de: [
+        { title: "Für Einsteiger", text: "Material, Werkzeug und der erste Guss – Schritt für Schritt erklärt." },
+        { title: "Techniken", text: "Zellen, Schichten, Ocean-Effekte und Einschlüsse." },
+        { title: "Sicherheit", text: "Richtig schützen, lüften und mit Harz umgehen." },
+        { title: "Projekte", text: "Untersetzer, Schmuck, Deko und Kunstwerke zum Nachmachen." },
+      ],
+      es: [
+        { title: "Para principiantes", text: "Materiales, herramientas y el primer vertido, paso a paso." },
+        { title: "Técnicas", text: "Celdas, capas, efectos océano e inclusiones." },
+        { title: "Seguridad", text: "Protección, ventilación y manejo correcto de la resina." },
+        { title: "Proyectos", text: "Posavasos, joyas, decoración y obras para replicar." },
+      ],
+      en: [
+        { title: "For beginners", text: "Materials, tools and your first pour – explained step by step." },
+        { title: "Techniques", text: "Cells, layers, ocean effects and inclusions." },
+        { title: "Safety", text: "Protection, ventilation and handling resin correctly." },
+        { title: "Projects", text: "Coasters, jewellery, décor and artworks to recreate." },
+      ],
     },
   },
 ];

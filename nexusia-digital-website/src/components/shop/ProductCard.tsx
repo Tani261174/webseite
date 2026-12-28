@@ -5,7 +5,7 @@ import type { PublicProduct } from "@/content/products";
 import { formatPrice } from "@/content/products";
 import { getBrand } from "@/content/brands";
 import { href } from "@/lib/site";
-import { Artwork } from "@/components/art/Artwork";
+import { ProductVisual } from "./ProductVisual";
 import { DemoBadge } from "@/components/ui/Section";
 import { ProductAction } from "./ProductAction";
 
@@ -32,7 +32,7 @@ export function ProductCard({ product, locale, t }: { product: PublicProduct; lo
   return (
     <article className="card-lux group flex w-full flex-col overflow-hidden">
       <Link href={url} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden="true">
-        <Artwork variant={product.art} id={`pc-${product.slug}`} className="h-full w-full transition duration-[1.4s] ease-[var(--ease-lux)] group-hover:scale-[1.06]" />
+        <ProductVisual image={product.image} art={product.art} alt={product.title[locale]} id={`pc-${product.slug}`} className="h-full w-full transition duration-[1.4s] ease-[var(--ease-lux)] group-hover:scale-[1.06]" />
         <div className="absolute left-4 top-4 flex gap-2">
           <StatusPill status={product.status} label={t.shop.statusLabels[product.status]} />
         </div>

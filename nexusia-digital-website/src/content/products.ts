@@ -25,6 +25,8 @@ export interface Product {
   demo: boolean;
   featured?: boolean;
   art: ArtVariant;
+  /** Echtes Produktbild (z. B. "/products/golden-lines.webp" im Ordner public/products). Ersetzt die Platzhalter-Grafik. */
+  image?: string;
   title: L10n;
   short: L10n;
   description: L10n;

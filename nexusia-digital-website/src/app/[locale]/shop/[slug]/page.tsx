@@ -7,7 +7,7 @@ import { locales } from "@/lib/i18n/config";
 import { resolveLocale } from "@/lib/i18n/page";
 import { href, pageMetadata, siteUrl } from "@/lib/site";
 import { Container, DemoBadge, Notice } from "@/components/ui/Section";
-import { Artwork } from "@/components/art/Artwork";
+import { ProductVisual } from "@/components/shop/ProductVisual";
 import { Icon } from "@/components/ui/Icon";
 import { ProductCard, PriceTag, StatusPill } from "@/components/shop/ProductCard";
 import { ProductAction } from "@/components/shop/ProductAction";
@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: P) {
 
           <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div className="gold-frame relative aspect-[4/3] overflow-hidden rounded-[1.75rem] lg:sticky lg:top-28 lg:self-start">
-              <Artwork variant={p.art} id={`pd-${p.slug}`} className="h-full w-full" title={p.title[locale]} />
+              <ProductVisual image={p.image} art={p.art} id={`pd-${p.slug}`} className="h-full w-full" alt={p.title[locale]} />
               <div className="absolute left-5 top-5"><StatusPill status={p.status} label={t.shop.statusLabels[p.status]} /></div>
             </div>
 

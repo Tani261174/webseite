@@ -4,6 +4,8 @@ Mehrsprachige Unternehmenswebsite (DE / ES / EN) für **NexusIA Digital** und se
 NexusCreator AI, NexusStock, NeuesIchMitTani und MundoResinaMagica.
 Design: Weiß · Schwarz · Metallic-Gold.
 
+> Übergabe für Codex & andere Agenten: siehe `../AGENTS.md`.
+>
 > **Status:** Erste visuelle und funktionale Version. Alle Produkte sind **Demo-Inhalte**,
 > Zahlungen sind **nicht aktiv**, nichts ist veröffentlicht.
 
@@ -50,6 +52,7 @@ src/
   app/
     [locale]/               Alle öffentlichen Seiten je Sprache (/de, /es, /en)
       page.tsx              Startseite
+      about/                Über uns
       brands/               Markenübersicht + Markenseiten (/brands/[slug])
       shop/                 Shop mit Suche/Filter + Produktseiten (/shop/[slug])
       courses/              Kursbereich
@@ -77,6 +80,8 @@ src/
 Produkt- und Markentexte stehen direkt bei den Daten (`{ de, es, en }`) in `src/content/`.
 
 ### Produkte pflegen (vorerst)
+
+Echte Produktbilder: Datei nach `public/products/` legen und im Produkt `image: "/products/datei.webp"` eintragen.
 
 `src/content/products.ts` – jedes Produkt hat `status: "available" | "coming-soon" | "free"`,
 `priceCents` (Preis in Cent), `demo: true/false`. Demo-Produkte können **niemals** bezahlt werden –

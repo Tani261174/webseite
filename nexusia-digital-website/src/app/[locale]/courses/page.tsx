@@ -4,7 +4,7 @@ import { products } from "@/content/products";
 import { resolveLocale } from "@/lib/i18n/page";
 import { href, pageMetadata } from "@/lib/site";
 import { Container, PageHero, SectionHeading, DemoBadge, Notice } from "@/components/ui/Section";
-import { Artwork } from "@/components/art/Artwork";
+import { ProductVisual } from "@/components/shop/ProductVisual";
 import { Icon } from "@/components/ui/Icon";
 import { PriceTag, StatusPill } from "@/components/shop/ProductCard";
 import { ProductAction } from "@/components/shop/ProductAction";
@@ -40,7 +40,7 @@ export default async function CoursesPage({ params }: P) {
           {courses.map((c, i) => (
             <article key={c.slug} className="card-lux reveal grid overflow-hidden md:grid-cols-5">
               <div className="relative aspect-[16/10] md:col-span-2 md:aspect-auto">
-                <Artwork variant={c.art} id={`cp-${c.slug}`} className="absolute inset-0 h-full w-full" />
+                <ProductVisual image={c.image} art={c.art} alt={c.title[locale]} id={`cp-${c.slug}`} className="absolute inset-0 h-full w-full" />
                 <div className="absolute left-4 top-4"><StatusPill status={c.status} label={t.shop.statusLabels[c.status]} /></div>
                 <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-black/60 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-gold-200 backdrop-blur">
                   <Icon name="play" className="h-3.5 w-3.5" /> {t.coursesPage.previewSoon}

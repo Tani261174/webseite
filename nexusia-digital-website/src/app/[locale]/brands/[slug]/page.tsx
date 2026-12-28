@@ -50,6 +50,17 @@ export default async function BrandPage({ params }: P) {
           <h1 className="display intro-2 mt-5 break-words text-[clamp(2.3rem,10.5vw,6rem)] leading-none">{brand.name}</h1>
           <p className="intro-3 text-gold-shine display mt-4 text-3xl italic sm:text-4xl">{brand.tagline[locale]}</p>
           <p className="intro-4 mt-8 max-w-2xl text-lg leading-relaxed text-white/70">{brand.description[locale]}</p>
+          {brand.stats ? (
+            <dl className="intro-4 mt-10 flex flex-wrap gap-10">
+              {brand.stats.map((st) => (
+                <div key={st.value}>
+                  <dt className="sr-only">{st.label[locale]}</dt>
+                  <dd className="display text-gold text-5xl">{st.value}</dd>
+                  <dd className="mt-1 text-xs uppercase tracking-[0.16em] text-white/55">{st.label[locale]}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
           <div className="intro-4 mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href={`${href(locale, "/shop")}?brand=${brand.slug}`} className="btn btn-gold">{t.brandsPage.visitShop} <Icon name="arrow" className="h-4 w-4" /></Link>
             <Link href={`${href(locale)}#newsletter`} className="btn btn-ghost-light"><Icon name="mail" className="h-4 w-4" /> {t.shop.notifyMe}</Link>
@@ -78,6 +89,23 @@ export default async function BrandPage({ params }: P) {
         </Container>
       </section>
 
+      {brand.highlights ? (
+        <section className="bg-noir grain py-20 text-white sm:py-28">
+          <Container>
+            <SectionHeading tone="dark" eyebrow={brand.name} title={t.brandsPage.whatToExpect} />
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {brand.highlights[locale].map((h) => (
+                <div key={h.title} className="gold-frame reveal rounded-2xl bg-white/[0.03] p-7">
+                  {brand.slug === "neuesichmittani" ? <RoseMark className="h-6 w-6 text-gold-300" /> : <Icon name="sparkle" className="h-6 w-6 text-gold-300" />}
+                  <h3 className="display mt-4 text-2xl">{h.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/60">{h.text}</p>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      ) : null}
+
       <section className="bg-pearl py-20 sm:py-28">
         <Container>
           <SectionHeading title={t.brandsPage.products} />
@@ -90,6 +118,23 @@ export default async function BrandPage({ params }: P) {
           )}
         </Container>
       </section>
+
+      {brand.externalLinks ? (
+        <section className="border-b border-mist py-16">
+          <Container className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <h2 className="display text-3xl">{t.brandsPage.follow}</h2>
+            {brand.externalLinks.length ? (
+              <ul className="flex flex-wrap gap-3">
+                {brand.externalLinks.map((l) => (
+                  <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline">{l.label[locale]}</a></li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-graphite">{t.brandsPage.socialSoon}</p>
+            )}
+          </Container>
+        </section>
+      ) : null}
 
       <section className="py-20">
         <Container>

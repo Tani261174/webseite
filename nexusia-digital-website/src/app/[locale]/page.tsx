@@ -83,6 +83,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
           <div className="lg:col-span-6 lg:pt-12">
             <p className="reveal text-lg leading-relaxed text-graphite">{t.intro.text}</p>
+            <Link href={href(locale, "/about")} className="reveal mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-gold-700 hover:text-ink">
+              {t.nav.about} <Icon name="arrow" className="h-4 w-4" />
+            </Link>
             <div className="mt-10 grid gap-6 sm:grid-cols-3">
               {t.intro.pillars.map((p, i) => (
                 <div key={p.title} className="reveal border-t border-ink pt-5">

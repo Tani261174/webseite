@@ -21,6 +21,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
     { href: href(locale), label: t.nav.home },
     { href: href(locale, "/brands"), label: t.nav.brands },
     ...nav,
+    { href: href(locale, "/about"), label: t.nav.about },
     { href: href(locale, "/account"), label: t.nav.account },
   ];
   const link = "relative py-2 text-[0.8rem] font-medium tracking-[0.08em] text-white/80 transition hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold-300 after:transition after:duration-500 hover:after:scale-x-100";

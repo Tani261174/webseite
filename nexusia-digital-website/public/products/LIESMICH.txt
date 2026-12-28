@@ -1,0 +1,1 @@
+Lege hier echte Produktbilder ab (z. B. golden-lines.webp) und trage sie in src/content/products.ts unter image ein.

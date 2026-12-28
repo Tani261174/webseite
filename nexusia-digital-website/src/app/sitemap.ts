@@ -6,7 +6,7 @@ import { siteUrl, href } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    "", "/brands", "/shop", "/courses", "/faq", "/contact",
+    "", "/about", "/brands", "/shop", "/courses", "/faq", "/contact",
     "/legal/imprint", "/legal/privacy", "/legal/terms", "/legal/withdrawal", "/legal/cookies",
     ...brands.map((b) => `/brands/${b.slug}`),
     ...products.map((p) => `/shop/${p.slug}`),
